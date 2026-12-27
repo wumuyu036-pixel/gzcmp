@@ -2315,16 +2315,18 @@ ruby rt {
 #title-screen .title-actions .btn-ghost,
 #title-screen .title-actions .btn-title-big {
   --btn-frame: var(--title-btn-frame);
-  width: min(410px, 100%);
-  height: clamp(92px, 10.6vh, 112px);
-  padding: 0 42px;
+  width: clamp(300px, 28vw, 396px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 246;
+  padding: 0 36px;
   border: none;
   border-radius: 0;
   background: transparent var(--btn-frame) center / 100% 100% no-repeat;
   box-shadow: none;
   filter: drop-shadow(0 6px 12px rgba(48, 28, 12, 0.28));
   color: #3a200d;
-  font-size: clamp(26px, 2.4vw, 32px);
+  font-size: clamp(24px, 2.2vw, 30px);
   font-weight: 700;
   letter-spacing: 4px;
   text-shadow: 0 1px 0 rgba(255, 252, 242, 0.78);
@@ -2481,6 +2483,14 @@ html, body {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  background: #2b1d13;
+}
+
+.game-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
 }
 
 .stage,
@@ -2507,7 +2517,42 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* ===== 竖屏横屏引导遮罩（仅手机/平板竖屏时自动出现） ===== */
+/* ===== 手机强制横屏旋转容器（支持陀螺仪自动正反向横屏） ===== */
+html.force-landscape #game-root {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--land-w, 100dvh);
+  height: var(--land-h, 100vw);
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+html.force-landscape.force-landscape-ccw #game-root {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+html.force-landscape #game-root .stage,
+html.force-landscape #game-root .outdoor-stage,
+html.force-landscape #game-root .title-screen,
+html.force-landscape #game-root .letter-overlay,
+html.force-landscape #game-root .bus-cutscene-overlay,
+html.force-landscape #game-root .cutscene-overlay,
+html.force-landscape #game-root .blackout-narration-overlay,
+html.force-landscape #game-root .opening-video-overlay,
+html.force-landscape #game-root .overlay-panel,
+html.force-landscape #game-root .herbal-modal {
+  width: 100%;
+  height: 100%;
+}
+
+html.force-landscape .landscape-rotate-overlay {
+  display: none !important;
+}
+
+/* ===== 竖屏横屏引导遮罩（仅手机/平板竖屏且未进入横屏模式时出现） ===== */
 .landscape-rotate-overlay {
   position: fixed;
   inset: 0;
@@ -2596,7 +2641,7 @@ html, body {
 }
 
 @media (orientation: portrait) and (max-width: 1024px) {
-  .landscape-rotate-overlay:not(.is-dismissed) {
+  html:not(.force-landscape) .landscape-rotate-overlay:not(.is-dismissed) {
     display: flex;
   }
 }
@@ -2634,16 +2679,23 @@ html, body {
     padding: 0 max(4vw, env(safe-area-inset-right)) 0 max(3vw, env(safe-area-inset-left));
   }
   .title-card {
-    width: min(470px, 48vw);
-    min-width: 300px;
+    width: min(460px, 46vw);
+    min-width: 280px;
   }
   .title-logo {
-    font-size: clamp(46px, 5.4vw, 68px);
+    font-size: clamp(44px, 5.2vw, 66px);
   }
+  #title-screen .title-actions .btn,
+  #title-screen .title-actions .btn-primary,
+  #title-screen .title-actions .btn-soft,
+  #title-screen .title-actions .btn-ghost,
   #title-screen .title-actions .btn-title-big {
-    width: min(350px, 100%);
-    height: clamp(72px, 10.5dvh, 94px);
-    font-size: clamp(22px, 2.2vw, 28px);
+    width: clamp(250px, 30vw, 336px);
+    max-width: 92%;
+    height: auto;
+    aspect-ratio: 900 / 246;
+    padding: 0 28px;
+    font-size: clamp(20px, 2.1vw, 26px);
   }
 
   .dialogue-wrap {
@@ -2698,7 +2750,7 @@ html, body {
   .bus-cutscene-mover { width: clamp(340px, 48vw, 640px); }
 }
 
-/* ===== 手机端横屏适配（如 iPhone 667×375 / 844×390 / 932×430 及安卓横屏） ===== */
+/* ===== 手机端横屏适配（原生横屏） ===== */
 @media (orientation: landscape) and (max-height: 540px) {
   .hud {
     top: max(4px, env(safe-area-inset-top));
@@ -2708,26 +2760,15 @@ html, body {
     font-size: 12px;
     max-width: calc(100vw - 175px - env(safe-area-inset-left) - env(safe-area-inset-right));
   }
-  .hud-center {
-    font-size: 12px;
-    max-width: 30vw;
-  }
-  .hud-btn {
-    padding: 2px 8px;
-    font-size: 11px;
-  }
+  .hud-center { font-size: 12px; max-width: 30vw; }
+  .hud-btn { padding: 2px 8px; font-size: 11px; }
   .top-right-bar {
     top: max(4px, env(safe-area-inset-top));
     right: max(8px, env(safe-area-inset-right));
     gap: 4px;
   }
-  .sys-top-btn {
-    padding: 3px 8px;
-    font-size: 12px;
-    border-radius: 8px;
-  }
+  .sys-top-btn { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
   .top-av-mini { width: 16px; height: 16px; }
-
   .basket-hud {
     top: max(34px, calc(env(safe-area-inset-top) + 30px));
     left: max(8px, env(safe-area-inset-left));
@@ -2735,7 +2776,6 @@ html, body {
     gap: 6px;
   }
   .basket-title { font-size: 13px; }
-
   .corner-herbal {
     top: max(34px, calc(env(safe-area-inset-top) + 30px));
     right: max(8px, env(safe-area-inset-right));
@@ -2751,44 +2791,37 @@ html, body {
   .corner-ui-label { font-size: 12px; padding: 1px 7px; }
   .red-dot { width: 12px; height: 12px; top: 2px; right: 4px; }
 
-  /* 开始界面紧凑横屏排布 */
   .title-screen {
     padding: 0 max(3.5vw, env(safe-area-inset-right)) 0 max(2.5vw, env(safe-area-inset-left));
   }
   .title-card {
-    width: min(350px, 47vw);
-    min-width: 230px;
+    width: min(330px, 46vw);
+    min-width: 220px;
     padding: 4px 6px;
   }
-  .title-badge {
-    font-size: 13px;
-    padding: 3px 12px;
-    margin-bottom: 6px;
-  }
-  .title-logo {
-    font-size: clamp(32px, 5vw, 46px);
-    margin-bottom: 10px;
-  }
-  .title-actions { gap: 6px; }
+  .title-badge { font-size: 13px; padding: 3px 12px; margin-bottom: 5px; }
+  .title-logo { font-size: clamp(30px, 4.8vw, 44px); margin-bottom: 8px; letter-spacing: 4px; }
+  .title-actions { gap: 6px; margin-top: 4px; }
+  #title-screen .title-actions .btn,
+  #title-screen .title-actions .btn-primary,
+  #title-screen .title-actions .btn-soft,
+  #title-screen .title-actions .btn-ghost,
   #title-screen .title-actions .btn-title-big {
-    width: min(260px, 94%);
-    height: clamp(46px, 15.5dvh, 62px);
-    font-size: clamp(16px, 2.2vw, 20px);
+    width: clamp(185px, 28vw, 232px);
+    max-width: 90%;
+    height: auto;
+    aspect-ratio: 900 / 246;
+    padding: 0 22px;
+    font-size: clamp(15px, 2.2vw, 19px);
+    letter-spacing: 3px;
   }
 
-  /* 对话框与立绘 */
   .dialogue-wrap {
     bottom: max(6px, env(safe-area-inset-bottom));
     width: min(740px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
   }
-  .dialogue-box {
-    min-height: 108px;
-    max-height: 146px;
-  }
-  .dialogue-inner {
-    padding: 14px 24px 12px;
-    gap: 5px;
-  }
+  .dialogue-box { min-height: 108px; max-height: 146px; }
+  .dialogue-inner { padding: 14px 24px 12px; gap: 5px; }
   .speaker-name { font-size: 15px; padding: 2px 12px; }
   .dialogue-hint { font-size: 13px; }
   .dialogue-text { font-size: 16px; line-height: 1.46; }
@@ -2799,34 +2832,19 @@ html, body {
   .dlg-portrait-left { left: 14px; }
   .dlg-portrait-right { right: 14px; }
 
-  /* 本草手账 */
-  .herbal-modal {
-    padding-top: max(38px, calc(env(safe-area-inset-top) + 34px));
-    padding-bottom: 6px;
-  }
+  .herbal-modal { padding-top: max(38px, calc(env(safe-area-inset-top) + 34px)); padding-bottom: 6px; }
   .herbal-book-wrap {
     width: min(780px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
     height: calc(100dvh - 48px);
     min-height: 0;
   }
-  .book-top-bar {
-    top: -30px;
-    left: 24px;
-    right: 24px;
-  }
-  .book-tab {
-    padding: 4px 14px;
-    font-size: 14px;
-    border-radius: 10px 10px 0 0;
-  }
+  .book-top-bar { top: -30px; left: 24px; right: 24px; }
+  .book-tab { padding: 4px 14px; font-size: 14px; border-radius: 10px 10px 0 0; }
   .btn-close-book { padding: 3px 12px; font-size: 13px; }
   .herbal-materials-view { inset: 7% 6% 8% 6%; gap: 6px; }
   .attr-filter-bar { gap: 6px; }
   .attr-btn { padding: 3px 10px; font-size: 13px; }
-  .herbal-materials-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 8px;
-  }
+  .herbal-materials-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .mat-card-btn { padding: 7px 9px; gap: 8px; border-radius: 10px; }
   .mat-card-name { font-size: 16px; }
   .mat-card-attr { font-size: 12px; }
@@ -2835,7 +2853,6 @@ html, body {
   .recipe-pill-btn { padding: 6px 10px; gap: 8px; font-size: 15px; }
   .recipe-detail-right { overflow-y: auto; font-size: 14px; }
 
-  /* 小本子 */
   .girl-notebook {
     bottom: max(6px, env(safe-area-inset-bottom));
     width: min(640px, 82vw);
@@ -2847,45 +2864,20 @@ html, body {
   .girl-book-sub { font-size: 12px; }
   .tab-btn { padding: 2px 9px; font-size: 13px; }
   .girl-book-body { font-size: 15px; line-height: 1.42; }
-  .girl-notebook.diary-write-mode {
-    width: min(620px, 88vw);
-    min-height: 0;
-    height: auto;
-    max-height: 82dvh;
-    overflow-y: auto;
-  }
+  .girl-notebook.diary-write-mode { width: min(620px, 88vw); min-height: 0; height: auto; max-height: 82dvh; overflow-y: auto; }
 
-  /* 气泡、炉灶提示与场景标签 */
-  .guide-bubble {
-    max-width: 300px;
-    min-width: 180px;
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-  .pot-ready-bubble {
-    top: -64px;
-    padding: 5px 10px;
-    font-size: 13px;
-  }
+  .guide-bubble { max-width: 300px; min-width: 180px; padding: 10px 14px; font-size: 14px; }
+  .pot-ready-bubble { top: -64px; padding: 5px 10px; font-size: 13px; }
   .pot-ready-icon { width: 30px; height: 30px; }
   .prop-label { font-size: 13px; padding: 2px 10px; }
 
-  /* 弹窗、货架、货郎、收摊与系统设置 */
   .overlay-panel {
     padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
-  .panel-card {
-    max-height: 92dvh;
-    padding: 12px 16px;
-    gap: 8px;
-    border-radius: 14px;
-  }
+  .panel-card { max-height: 92dvh; padding: 12px 16px; gap: 8px; border-radius: 14px; }
   .panel-header h2 { font-size: 20px; }
   .panel-sub { font-size: 14px; }
-  .shelf-grid, .shop-grid {
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-    gap: 8px;
-  }
+  .shelf-grid, .shop-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
   .shelf-item, .shop-item { padding: 8px 10px; gap: 4px; border-radius: 10px; }
   .item-icon { width: 34px; height: 34px; font-size: 20px; }
   .shelf-item-name, .shop-item h4 { font-size: 16px; }
@@ -2894,15 +2886,8 @@ html, body {
   .tray-label, .tray-chip { font-size: 14px; }
   .shop-balance, .price-tag, .shop-feedback { font-size: 15px; }
 
-  .sys-card, .account-card {
-    max-height: 92dvh;
-    padding: 12px 16px;
-  }
-  .sys-body-grid {
-    grid-template-columns: 126px 1fr;
-    gap: 12px;
-    margin-top: 8px;
-  }
+  .sys-card, .account-card { max-height: 92dvh; padding: 12px 16px; }
+  .sys-body-grid { grid-template-columns: 126px 1fr; gap: 12px; margin-top: 8px; }
   .sys-nav-btn { padding: 7px 10px; font-size: 14px; }
   .sys-content { min-height: 0; }
   .stab-panel h3 { font-size: 16px; margin-bottom: 8px; }
@@ -2913,22 +2898,11 @@ html, body {
   .evening-tag { font-size: 15px; padding: 3px 12px; }
   .evening-quote { font-size: 16px; padding: 10px 14px; }
   .evening-rewards { font-size: 15px; }
+  .system-reward-card { max-height: 90dvh; overflow-y: auto; padding: 16px 20px; }
 
-  .system-reward-card {
-    max-height: 90dvh;
-    overflow-y: auto;
-    padding: 16px 20px;
-  }
-
-  /* 信件、公交过场、室外与黑幕旁白 */
   .letter-envelope-wrap { width: min(44vw, 310px); }
   .letter-seal-hint { font-size: 13px; padding: 4px 12px; }
-  .letter-paper {
-    max-height: 88dvh;
-    overflow-y: auto;
-    padding: 16px 22px 14px;
-    width: min(680px, 90vw);
-  }
+  .letter-paper { max-height: 88dvh; overflow-y: auto; padding: 16px 22px 14px; width: min(680px, 90vw); }
   .letter-body { font-size: 16px; line-height: 1.65; min-height: 0; }
   .bus-cutscene-mover { width: clamp(250px, 46vw, 440px); }
   .outdoor-bus-mover { height: 52dvh; }
@@ -2937,6 +2911,108 @@ html, body {
   .blackout-narration-hint { right: 18px; bottom: 12px; font-size: 14px; }
   .toast { font-size: 14px; padding: 7px 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+
+/* ===== 强制横屏模式（系统锁定竖屏或 iOS/微信点击一键横屏时）的紧凑布局 ===== */
+html.force-landscape .hud {
+  top: 6px;
+  left: 10px;
+  padding: 3px 8px;
+  gap: 6px;
+  font-size: 12px;
+  max-width: calc(100% - 175px);
+}
+html.force-landscape .hud-center { font-size: 12px; max-width: 30%; }
+html.force-landscape .hud-btn { padding: 2px 8px; font-size: 11px; }
+html.force-landscape .top-right-bar { top: 6px; right: 10px; gap: 4px; }
+html.force-landscape .sys-top-btn { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
+html.force-landscape .top-av-mini { width: 16px; height: 16px; }
+html.force-landscape .basket-hud { top: 36px; left: 10px; padding: 3px 10px; gap: 6px; }
+html.force-landscape .basket-title { font-size: 13px; }
+html.force-landscape .corner-herbal { top: 36px; right: 10px; width: 64px; }
+html.force-landscape .corner-herbal img { width: 58px; }
+html.force-landscape .corner-girl { left: 10px; bottom: 8px; width: 76px; }
+html.force-landscape .corner-girl img { width: 68px; }
+html.force-landscape .corner-ui-label { font-size: 12px; padding: 1px 7px; }
+html.force-landscape .red-dot { width: 12px; height: 12px; top: 2px; right: 4px; }
+
+html.force-landscape .title-screen { padding: 0 3.5% 0 2.5%; }
+html.force-landscape .title-card { width: min(330px, 46%); min-width: 220px; padding: 4px 6px; }
+html.force-landscape .title-badge { font-size: 13px; padding: 3px 12px; margin-bottom: 5px; }
+html.force-landscape .title-logo { font-size: clamp(30px, 4.8vh, 44px); margin-bottom: 8px; letter-spacing: 4px; }
+html.force-landscape .title-actions { gap: 6px; margin-top: 4px; }
+html.force-landscape #title-screen .title-actions .btn,
+html.force-landscape #title-screen .title-actions .btn-primary,
+html.force-landscape #title-screen .title-actions .btn-soft,
+html.force-landscape #title-screen .title-actions .btn-ghost,
+html.force-landscape #title-screen .title-actions .btn-title-big {
+  width: min(226px, 88%);
+  height: auto;
+  aspect-ratio: 900 / 246;
+  padding: 0 20px;
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+html.force-landscape .dialogue-wrap { bottom: 6px; width: min(740px, 92%); }
+html.force-landscape .dialogue-box { min-height: 108px; max-height: 146px; }
+html.force-landscape .dialogue-inner { padding: 14px 24px 12px; gap: 5px; }
+html.force-landscape .speaker-name { font-size: 15px; padding: 2px 12px; }
+html.force-landscape .dialogue-hint { font-size: 13px; }
+html.force-landscape .dialogue-text { font-size: 16px; line-height: 1.46; }
+html.force-landscape .dlg-portrait { height: calc(138px * var(--portrait-scale, 1)); bottom: calc(100% - 38px); }
+html.force-landscape .dlg-portrait-left { left: 14px; }
+html.force-landscape .dlg-portrait-right { right: 14px; }
+
+html.force-landscape .herbal-modal { padding-top: 38px; padding-bottom: 6px; }
+html.force-landscape .herbal-book-wrap { width: min(780px, 94%); height: calc(100% - 44px); min-height: 0; }
+html.force-landscape .book-top-bar { top: -30px; left: 24px; right: 24px; }
+html.force-landscape .book-tab { padding: 4px 14px; font-size: 14px; border-radius: 10px 10px 0 0; }
+html.force-landscape .btn-close-book { padding: 3px 12px; font-size: 13px; }
+html.force-landscape .herbal-materials-view { inset: 7% 6% 8% 6%; gap: 6px; }
+html.force-landscape .attr-btn { padding: 3px 10px; font-size: 13px; }
+html.force-landscape .herbal-materials-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+html.force-landscape .mat-card-btn { padding: 7px 9px; gap: 8px; border-radius: 10px; }
+html.force-landscape .mat-card-name { font-size: 16px; }
+html.force-landscape .mat-card-attr { font-size: 12px; }
+html.force-landscape .herbal-recipes-view { inset: 7.5% 6.5% 8% 6.5%; }
+html.force-landscape .recipe-pill-btn { padding: 6px 10px; gap: 8px; font-size: 15px; }
+html.force-landscape .recipe-detail-right { overflow-y: auto; font-size: 14px; }
+
+html.force-landscape .girl-notebook { bottom: 6px; width: min(640px, 82%); height: 136px; }
+html.force-landscape .girl-notebook-inner { padding: 10px 22px 10px 54px; gap: 4px; }
+html.force-landscape .girl-book-title { font-size: 15px; }
+html.force-landscape .girl-book-sub { font-size: 12px; }
+html.force-landscape .tab-btn { padding: 2px 9px; font-size: 13px; }
+html.force-landscape .girl-book-body { font-size: 15px; line-height: 1.42; }
+html.force-landscape .girl-notebook.diary-write-mode { width: min(620px, 88%); min-height: 0; height: auto; max-height: 82%; overflow-y: auto; }
+
+html.force-landscape .guide-bubble { max-width: 300px; min-width: 180px; padding: 10px 14px; font-size: 14px; }
+html.force-landscape .pot-ready-bubble { top: -64px; padding: 5px 10px; font-size: 13px; }
+html.force-landscape .pot-ready-icon { width: 30px; height: 30px; }
+html.force-landscape .overlay-panel { padding: 8px 12px; }
+html.force-landscape .panel-card,
+html.force-landscape .sys-card,
+html.force-landscape .account-card { width: min(760px, 92%); max-height: 92%; padding: 12px 16px; gap: 8px; }
+html.force-landscape .panel-header h2 { font-size: 20px; }
+html.force-landscape .panel-sub { font-size: 14px; }
+html.force-landscape .shelf-grid,
+html.force-landscape .shop-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+html.force-landscape .shelf-item,
+html.force-landscape .shop-item { padding: 8px 10px; gap: 4px; }
+html.force-landscape .item-icon { width: 34px; height: 34px; font-size: 20px; }
+html.force-landscape .shelf-item-name,
+html.force-landscape .shop-item h4 { font-size: 16px; }
+html.force-landscape .shelf-item-meta,
+html.force-landscape .shop-item p { font-size: 13px; }
+html.force-landscape .sys-body-grid { grid-template-columns: 126px 1fr; gap: 12px; margin-top: 8px; }
+html.force-landscape .sys-nav-btn { padding: 7px 10px; font-size: 14px; }
+html.force-landscape .sys-content { min-height: 0; }
+html.force-landscape .letter-envelope-wrap { width: min(44%, 310px); }
+html.force-landscape .letter-paper { max-height: 88%; overflow-y: auto; padding: 16px 22px 14px; width: min(680px, 90%); }
+html.force-landscape .letter-body { font-size: 16px; line-height: 1.65; min-height: 0; }
+html.force-landscape .bus-cutscene-mover { width: clamp(250px, 46%, 440px); }
+html.force-landscape .outdoor-bus-mover { height: 52%; }
+html.force-landscape .toast { font-size: 14px; padding: 7px 14px; bottom: 12px; }
 
 </style>
 </head>
@@ -3741,6 +3817,9 @@ html, body {
 
       <!-- 轻提示 Toast -->
       <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+
   <!-- 手机/平板竖屏时自动提示横屏游玩 -->
   <div id="landscape-rotate-overlay" class="landscape-rotate-overlay" role="dialog" aria-modal="true" aria-label="横屏游玩提示">
     <div class="landscape-rotate-card">
@@ -3761,8 +3840,6 @@ html, body {
     </div>
   </div>
 
-    </main>
-  </div>
 
   <script>
 /**
@@ -8168,22 +8245,143 @@ window.addEventListener('DOMContentLoaded', startApp);
   };
 
 
-  // ===== 手机/平板横屏引导与一键横屏全屏 =====
+  // ===== 手机/平板横屏引导、一键横屏全屏与陀螺仪自适应 =====
   (function initLandscapeSupport() {
+    const rootEl = document.documentElement;
     const overlay = document.getElementById('landscape-rotate-overlay');
     const btnEnter = document.getElementById('btn-enter-landscape');
     const btnDismiss = document.getElementById('btn-dismiss-landscape');
     if (!overlay) return;
 
-    function syncOrientationState() {
-      const isLandscape = window.innerWidth >= window.innerHeight;
-      if (isLandscape) {
-        overlay.classList.remove('is-dismissed');
+    let userForcedLandscape = false;
+    let gyroBound = false;
+    let currentCcw = false;
+    let gyroStableFrames = 0;
+    let lastGyroDir = 0;
+
+    function updateLandscapeMetrics() {
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      rootEl.style.setProperty('--land-w', Math.max(vw, vh) + 'px');
+      rootEl.style.setProperty('--land-h', Math.min(vw, vh) + 'px');
+    }
+
+    function applyForceLandscape(enable, ccw) {
+      updateLandscapeMetrics();
+      const isNativeLandscape = window.innerWidth >= window.innerHeight;
+      if (isNativeLandscape || !enable) {
+        rootEl.classList.remove('force-landscape', 'force-landscape-ccw');
+        if (isNativeLandscape) {
+          overlay.classList.remove('is-dismissed');
+        }
+        return;
       }
+      rootEl.classList.add('force-landscape');
+      if (typeof ccw === 'boolean') currentCcw = ccw;
+      rootEl.classList.toggle('force-landscape-ccw', currentCcw);
+      overlay.classList.add('is-dismissed');
+    }
+
+    function handleTiltDirection(dir) {
+      if (window.innerWidth >= window.innerHeight) {
+        applyForceLandscape(false);
+        return;
+      }
+      if (dir === lastGyroDir) {
+        gyroStableFrames += 1;
+      } else {
+        lastGyroDir = dir;
+        gyroStableFrames = 1;
+      }
+      if (gyroStableFrames < 4) return;
+
+      if (dir === 1) {
+        applyForceLandscape(true, false);
+      } else if (dir === -1) {
+        applyForceLandscape(true, true);
+      } else if (!userForcedLandscape) {
+        applyForceLandscape(false);
+      }
+    }
+
+    function onDeviceMotion(e) {
+      const acc = e.accelerationIncludingGravity;
+      if (!acc || (acc.x == null && acc.y == null)) return;
+      const ax = acc.x || 0;
+      const ay = acc.y || 0;
+      const absX = Math.abs(ax);
+      const absY = Math.abs(ay);
+      if (absX > 5.2 && absX > absY * 1.25) {
+        handleTiltDirection(ax > 0 ? 1 : -1);
+      } else if (absY > 6.5 && absX < 3.5) {
+        handleTiltDirection(0);
+      }
+    }
+
+    function onDeviceOrientation(e) {
+      if (e.gamma == null || e.beta == null) return;
+      const g = e.gamma;
+      const b = Math.abs(e.beta);
+      if (Math.abs(g) > 50 && b < 55) {
+        handleTiltDirection(g < 0 ? 1 : -1);
+      } else if (Math.abs(g) < 25 && b > 55) {
+        handleTiltDirection(0);
+      }
+    }
+
+    function bindGyroscopeListeners() {
+      if (gyroBound) return;
+      gyroBound = true;
+      if ('DeviceMotionEvent' in window) {
+        window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+      }
+      if ('DeviceOrientationEvent' in window) {
+        window.addEventListener('deviceorientation', onDeviceOrientation, { passive: true });
+      }
+    }
+
+    async function requestGyroscopePermission() {
+      try {
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+          const r1 = await DeviceMotionEvent.requestPermission();
+          if (r1 === 'granted') bindGyroscopeListeners();
+        }
+      } catch (e) {}
+      try {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const r2 = await DeviceOrientationEvent.requestPermission();
+          if (r2 === 'granted') bindGyroscopeListeners();
+        }
+      } catch (e) {}
+      if (
+        (typeof DeviceMotionEvent === 'undefined' || typeof DeviceMotionEvent.requestPermission !== 'function') &&
+        (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function')
+      ) {
+        bindGyroscopeListeners();
+      }
+    }
+
+    function syncOrientationState() {
+      updateLandscapeMetrics();
+      if (window.innerWidth >= window.innerHeight) {
+        applyForceLandscape(false);
+      } else if (userForcedLandscape) {
+        applyForceLandscape(true, currentCcw);
+      }
+    }
+
+    if (
+      (typeof DeviceMotionEvent === 'undefined' || typeof DeviceMotionEvent.requestPermission !== 'function') &&
+      (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function')
+    ) {
+      bindGyroscopeListeners();
     }
 
     if (btnEnter) {
       btnEnter.addEventListener('click', async () => {
+        userForcedLandscape = true;
+        const gyroPromise = requestGyroscopePermission();
+
         try {
           const el = document.documentElement;
           if (!document.fullscreenElement && el.requestFullscreen) {
@@ -8197,7 +8395,14 @@ window.addEventListener('DOMContentLoaded', startApp);
             await screen.orientation.lock('landscape');
           }
         } catch (e) {}
-        if (window.innerWidth >= window.innerHeight) {
+
+        await gyroPromise;
+
+        updateLandscapeMetrics();
+        if (window.innerWidth < window.innerHeight) {
+          applyForceLandscape(true, currentCcw);
+        } else {
+          applyForceLandscape(false);
           overlay.classList.add('is-dismissed');
         }
       });
@@ -8205,12 +8410,18 @@ window.addEventListener('DOMContentLoaded', startApp);
 
     if (btnDismiss) {
       btnDismiss.addEventListener('click', () => {
+        userForcedLandscape = false;
+        applyForceLandscape(false);
         overlay.classList.add('is-dismissed');
       });
     }
 
+    updateLandscapeMetrics();
     window.addEventListener('orientationchange', syncOrientationState);
     window.addEventListener('resize', syncOrientationState);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncOrientationState);
+    }
   })();
 
   window.addEventListener('DOMContentLoaded', initSystem);
