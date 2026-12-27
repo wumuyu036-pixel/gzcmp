@@ -2,7 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="screen-orientation" content="landscape" />
+  <meta name="x5-orientation" content="landscape" />
+  <meta name="full-screen" content="yes" />
+  <meta name="x5-fullscreen" content="true" />
   <title>果子菜米铺</title>
   <style>
 @font-face {
@@ -1599,7 +1605,7 @@ html, body {
 .title-sub { font-size: 15px; color: var(--ink-soft); margin-bottom: 22px; }
 .title-actions { display: flex; flex-direction: column; gap: 10px; }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .sys-body-grid, .uc-grid { grid-template-columns: 1fr; }
 }
 
@@ -2464,6 +2470,474 @@ ruby rt {
   display: flex;
   justify-content: center;
 }
+
+/* ===== 手机端 & 平板端横向展示全局适配 ===== */
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+.stage,
+.outdoor-stage,
+.title-screen,
+.letter-overlay,
+.bus-cutscene-overlay,
+.cutscene-overlay,
+.blackout-narration-overlay,
+.opening-video-overlay {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.dialogue-inner,
+.herbal-materials-grid,
+.recipe-list-left,
+.recipe-detail-right,
+.girl-book-body,
+.shelf-grid,
+.shop-grid,
+.sys-card,
+.letter-paper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 竖屏横屏引导遮罩（仅手机/平板竖屏时自动出现） ===== */
+.landscape-rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at center, rgba(46, 30, 18, 0.94), rgba(20, 12, 7, 0.98));
+  backdrop-filter: blur(8px);
+}
+
+.landscape-rotate-card {
+  width: min(360px, 88vw);
+  background: linear-gradient(180deg, #fcf6e8, #f2e4c7);
+  border: 3px solid #7a5132;
+  border-radius: 22px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.landscape-rotate-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7b5134;
+  animation: deviceRotateHint 2.2s ease-in-out infinite;
+}
+
+@keyframes deviceRotateHint {
+  0%, 15% { transform: rotate(0deg); }
+  45%, 65% { transform: rotate(-90deg); }
+  90%, 100% { transform: rotate(0deg); }
+}
+
+.landscape-rotate-title {
+  font-size: 24px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.landscape-rotate-sub {
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.landscape-rotate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.landscape-rotate-btn {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid #6b4326;
+  background: #8b5b36;
+  color: #fff8eb;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.landscape-rotate-btn:active {
+  transform: scale(0.98);
+}
+
+.landscape-rotate-skip {
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (orientation: portrait) and (max-width: 1024px) {
+  .landscape-rotate-overlay:not(.is-dismissed) {
+    display: flex;
+  }
+}
+
+/* ===== 平板端横屏适配（如 iPad 1024×768 / 1180×820 / 安卓平板 1280×800） ===== */
+@media (orientation: landscape) and (max-width: 1280px), (orientation: landscape) and (max-height: 860px) {
+  .hud {
+    top: max(6px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    max-width: calc(100vw - 170px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+  .top-right-bar {
+    top: max(6px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .basket-hud {
+    top: max(46px, calc(env(safe-area-inset-top) + 40px));
+    left: max(12px, env(safe-area-inset-left));
+  }
+  .corner-herbal {
+    top: max(44px, calc(env(safe-area-inset-top) + 38px));
+    right: max(12px, env(safe-area-inset-right));
+    width: 88px;
+  }
+  .corner-herbal img { width: 80px; }
+  .corner-girl {
+    left: max(14px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: 108px;
+  }
+  .corner-girl img { width: 98px; }
+  .corner-ui-label { font-size: 14px; padding: 2px 9px; }
+
+  .title-screen {
+    padding: 0 max(4vw, env(safe-area-inset-right)) 0 max(3vw, env(safe-area-inset-left));
+  }
+  .title-card {
+    width: min(470px, 48vw);
+    min-width: 300px;
+  }
+  .title-logo {
+    font-size: clamp(46px, 5.4vw, 68px);
+  }
+  #title-screen .title-actions .btn-title-big {
+    width: min(350px, 100%);
+    height: clamp(72px, 10.5dvh, 94px);
+    font-size: clamp(22px, 2.2vw, 28px);
+  }
+
+  .dialogue-wrap {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(920px, calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  }
+  .dialogue-box {
+    min-height: 185px;
+    max-height: 245px;
+  }
+  .dialogue-inner {
+    padding: 24px 42px 22px;
+    gap: 10px;
+  }
+  .speaker-name { font-size: 21px; padding: 4px 16px; }
+  .dialogue-hint { font-size: 17px; }
+  .dialogue-text { font-size: 23px; line-height: 1.5; }
+  .dlg-portrait {
+    height: calc(210px * var(--portrait-scale, 1));
+    bottom: calc(100% - 66px);
+  }
+
+  .herbal-modal {
+    padding-top: max(62px, calc(env(safe-area-inset-top) + 52px));
+  }
+  .herbal-book-wrap {
+    width: min(920px, calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    height: min(500px, calc(100dvh - 130px));
+    min-height: 260px;
+  }
+
+  .girl-notebook {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: min(780px, 80vw);
+    height: 192px;
+  }
+  .girl-notebook-inner { padding: 14px 30px 16px 74px; }
+  .girl-book-body { font-size: 20px; }
+
+  .panel-card,
+  .sys-card,
+  .account-card {
+    max-height: 88dvh;
+  }
+
+  .letter-envelope-wrap { width: min(46vw, 460px); }
+  .letter-paper {
+    max-height: 86dvh;
+    overflow-y: auto;
+    padding: 26px 32px 22px;
+  }
+  .bus-cutscene-mover { width: clamp(340px, 48vw, 640px); }
+}
+
+/* ===== 手机端横屏适配（如 iPhone 667×375 / 844×390 / 932×430 及安卓横屏） ===== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hud {
+    top: max(4px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    padding: 3px 8px;
+    gap: 6px;
+    font-size: 12px;
+    max-width: calc(100vw - 175px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+  .hud-center {
+    font-size: 12px;
+    max-width: 30vw;
+  }
+  .hud-btn {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .top-right-bar {
+    top: max(4px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 4px;
+  }
+  .sys-top-btn {
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .top-av-mini { width: 16px; height: 16px; }
+
+  .basket-hud {
+    top: max(34px, calc(env(safe-area-inset-top) + 30px));
+    left: max(8px, env(safe-area-inset-left));
+    padding: 3px 10px;
+    gap: 6px;
+  }
+  .basket-title { font-size: 13px; }
+
+  .corner-herbal {
+    top: max(34px, calc(env(safe-area-inset-top) + 30px));
+    right: max(8px, env(safe-area-inset-right));
+    width: 64px;
+  }
+  .corner-herbal img { width: 58px; }
+  .corner-girl {
+    left: max(8px, env(safe-area-inset-left));
+    bottom: max(6px, env(safe-area-inset-bottom));
+    width: 76px;
+  }
+  .corner-girl img { width: 68px; }
+  .corner-ui-label { font-size: 12px; padding: 1px 7px; }
+  .red-dot { width: 12px; height: 12px; top: 2px; right: 4px; }
+
+  /* 开始界面紧凑横屏排布 */
+  .title-screen {
+    padding: 0 max(3.5vw, env(safe-area-inset-right)) 0 max(2.5vw, env(safe-area-inset-left));
+  }
+  .title-card {
+    width: min(350px, 47vw);
+    min-width: 230px;
+    padding: 4px 6px;
+  }
+  .title-badge {
+    font-size: 13px;
+    padding: 3px 12px;
+    margin-bottom: 6px;
+  }
+  .title-logo {
+    font-size: clamp(32px, 5vw, 46px);
+    margin-bottom: 10px;
+  }
+  .title-actions { gap: 6px; }
+  #title-screen .title-actions .btn-title-big {
+    width: min(260px, 94%);
+    height: clamp(46px, 15.5dvh, 62px);
+    font-size: clamp(16px, 2.2vw, 20px);
+  }
+
+  /* 对话框与立绘 */
+  .dialogue-wrap {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    width: min(740px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  }
+  .dialogue-box {
+    min-height: 108px;
+    max-height: 146px;
+  }
+  .dialogue-inner {
+    padding: 14px 24px 12px;
+    gap: 5px;
+  }
+  .speaker-name { font-size: 15px; padding: 2px 12px; }
+  .dialogue-hint { font-size: 13px; }
+  .dialogue-text { font-size: 16px; line-height: 1.46; }
+  .dlg-portrait {
+    height: calc(clamp(108px, 38dvh, 162px) * var(--portrait-scale, 1));
+    bottom: calc(100% - 38px);
+  }
+  .dlg-portrait-left { left: 14px; }
+  .dlg-portrait-right { right: 14px; }
+
+  /* 本草手账 */
+  .herbal-modal {
+    padding-top: max(38px, calc(env(safe-area-inset-top) + 34px));
+    padding-bottom: 6px;
+  }
+  .herbal-book-wrap {
+    width: min(780px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    height: calc(100dvh - 48px);
+    min-height: 0;
+  }
+  .book-top-bar {
+    top: -30px;
+    left: 24px;
+    right: 24px;
+  }
+  .book-tab {
+    padding: 4px 14px;
+    font-size: 14px;
+    border-radius: 10px 10px 0 0;
+  }
+  .btn-close-book { padding: 3px 12px; font-size: 13px; }
+  .herbal-materials-view { inset: 7% 6% 8% 6%; gap: 6px; }
+  .attr-filter-bar { gap: 6px; }
+  .attr-btn { padding: 3px 10px; font-size: 13px; }
+  .herbal-materials-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .mat-card-btn { padding: 7px 9px; gap: 8px; border-radius: 10px; }
+  .mat-card-name { font-size: 16px; }
+  .mat-card-attr { font-size: 12px; }
+  .herbal-recipes-view { inset: 7.5% 6.5% 8% 6.5%; }
+  .recipe-list-left { gap: 6px; padding: 2px 6px 2px 2px; }
+  .recipe-pill-btn { padding: 6px 10px; gap: 8px; font-size: 15px; }
+  .recipe-detail-right { overflow-y: auto; font-size: 14px; }
+
+  /* 小本子 */
+  .girl-notebook {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    width: min(640px, 82vw);
+    height: clamp(118px, 36dvh, 150px);
+  }
+  .girl-notebook-inner { padding: 10px 22px 10px 54px; gap: 4px; }
+  .girl-book-header { padding-bottom: 4px; }
+  .girl-book-title { font-size: 15px; gap: 6px; }
+  .girl-book-sub { font-size: 12px; }
+  .tab-btn { padding: 2px 9px; font-size: 13px; }
+  .girl-book-body { font-size: 15px; line-height: 1.42; }
+  .girl-notebook.diary-write-mode {
+    width: min(620px, 88vw);
+    min-height: 0;
+    height: auto;
+    max-height: 82dvh;
+    overflow-y: auto;
+  }
+
+  /* 气泡、炉灶提示与场景标签 */
+  .guide-bubble {
+    max-width: 300px;
+    min-width: 180px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .pot-ready-bubble {
+    top: -64px;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .pot-ready-icon { width: 30px; height: 30px; }
+  .prop-label { font-size: 13px; padding: 2px 10px; }
+
+  /* 弹窗、货架、货郎、收摊与系统设置 */
+  .overlay-panel {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .panel-card {
+    max-height: 92dvh;
+    padding: 12px 16px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .panel-header h2 { font-size: 20px; }
+  .panel-sub { font-size: 14px; }
+  .shelf-grid, .shop-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 8px;
+  }
+  .shelf-item, .shop-item { padding: 8px 10px; gap: 4px; border-radius: 10px; }
+  .item-icon { width: 34px; height: 34px; font-size: 20px; }
+  .shelf-item-name, .shop-item h4 { font-size: 16px; }
+  .shelf-item-meta, .shop-item p { font-size: 13px; }
+  .tray-bar { padding: 7px 10px; gap: 8px; }
+  .tray-label, .tray-chip { font-size: 14px; }
+  .shop-balance, .price-tag, .shop-feedback { font-size: 15px; }
+
+  .sys-card, .account-card {
+    max-height: 92dvh;
+    padding: 12px 16px;
+  }
+  .sys-body-grid {
+    grid-template-columns: 126px 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .sys-nav-btn { padding: 7px 10px; font-size: 14px; }
+  .sys-content { min-height: 0; }
+  .stab-panel h3 { font-size: 16px; margin-bottom: 8px; }
+  .save-slot { padding: 8px 10px; }
+  .save-slot-title { font-size: 15px; }
+
+  .evening-card { padding: 16px 20px; }
+  .evening-tag { font-size: 15px; padding: 3px 12px; }
+  .evening-quote { font-size: 16px; padding: 10px 14px; }
+  .evening-rewards { font-size: 15px; }
+
+  .system-reward-card {
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+
+  /* 信件、公交过场、室外与黑幕旁白 */
+  .letter-envelope-wrap { width: min(44vw, 310px); }
+  .letter-seal-hint { font-size: 13px; padding: 4px 12px; }
+  .letter-paper {
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 16px 22px 14px;
+    width: min(680px, 90vw);
+  }
+  .letter-body { font-size: 16px; line-height: 1.65; min-height: 0; }
+  .bus-cutscene-mover { width: clamp(250px, 46vw, 440px); }
+  .outdoor-bus-mover { height: 52dvh; }
+  .blackout-narration-overlay { padding: 18px 8vw; }
+  .blackout-narration-text { font-size: clamp(16px, 2.4vw, 22px); line-height: 1.85; }
+  .blackout-narration-hint { right: 18px; bottom: 12px; font-size: 14px; }
+  .toast { font-size: 14px; padding: 7px 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
 </style>
 </head>
 <body>
@@ -3267,6 +3741,26 @@ ruby rt {
 
       <!-- 轻提示 Toast -->
       <div id="toast" class="toast hidden"></div>
+  <!-- 手机/平板竖屏时自动提示横屏游玩 -->
+  <div id="landscape-rotate-overlay" class="landscape-rotate-overlay" role="dialog" aria-modal="true" aria-label="横屏游玩提示">
+    <div class="landscape-rotate-card">
+      <div class="landscape-rotate-icon" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <rect x="18" y="6" width="28" height="52" rx="6" stroke="currentColor" stroke-width="3.5" fill="#fffaf0"/>
+          <circle cx="32" cy="50" r="2.5" fill="currentColor"/>
+          <path d="M52 24 C56 28 56 36 52 40" stroke="#c43728" stroke-width="3" stroke-linecap="round"/>
+          <path d="M55 36 L52 41 L47 38" stroke="#c43728" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="landscape-rotate-title">请将手机或平板横屏游玩</div>
+      <div class="landscape-rotate-sub">横屏体验更佳</div>
+      <div class="landscape-rotate-actions">
+        <button id="btn-enter-landscape" class="landscape-rotate-btn" type="button">一键横屏全屏</button>
+        <button id="btn-dismiss-landscape" class="landscape-rotate-skip" type="button">暂不旋转，继续查看</button>
+      </div>
+    </div>
+  </div>
+
     </main>
   </div>
 
@@ -7672,6 +8166,52 @@ window.addEventListener('DOMContentLoaded', startApp);
     saveCurrentDay,
     jumpToStep,
   };
+
+
+  // ===== 手机/平板横屏引导与一键横屏全屏 =====
+  (function initLandscapeSupport() {
+    const overlay = document.getElementById('landscape-rotate-overlay');
+    const btnEnter = document.getElementById('btn-enter-landscape');
+    const btnDismiss = document.getElementById('btn-dismiss-landscape');
+    if (!overlay) return;
+
+    function syncOrientationState() {
+      const isLandscape = window.innerWidth >= window.innerHeight;
+      if (isLandscape) {
+        overlay.classList.remove('is-dismissed');
+      }
+    }
+
+    if (btnEnter) {
+      btnEnter.addEventListener('click', async () => {
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && el.requestFullscreen) {
+            await el.requestFullscreen();
+          } else if (!document.webkitFullscreenElement && el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+          }
+        } catch (e) {}
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+          }
+        } catch (e) {}
+        if (window.innerWidth >= window.innerHeight) {
+          overlay.classList.add('is-dismissed');
+        }
+      });
+    }
+
+    if (btnDismiss) {
+      btnDismiss.addEventListener('click', () => {
+        overlay.classList.add('is-dismissed');
+      });
+    }
+
+    window.addEventListener('orientationchange', syncOrientationState);
+    window.addEventListener('resize', syncOrientationState);
+  })();
 
   window.addEventListener('DOMContentLoaded', initSystem);
 })();
