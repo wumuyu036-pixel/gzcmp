@@ -41,8 +41,8 @@
 }
 
 html, body {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #231912;
   color: var(--ink);
@@ -53,9 +53,13 @@ html, body {
 
 /* ===== 全屏适配 ===== */
 .game-root {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--stage-w, 100%);
+  height: var(--stage-h, 100%);
+  transform: translate(-50%, -50%) rotate(var(--stage-rot, 0deg)) scale(var(--stage-scale, 1));
+  transform-origin: center center;
   overflow: hidden;
 }
 
@@ -65,7 +69,7 @@ html, body {
   top: 6px;
   left: 12px;
   right: auto;
-  max-width: calc(100vw - 150px);
+  max-width: calc(100% - 150px);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -83,7 +87,7 @@ html, body {
 .hud-left, .hud-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
 .hud-center {
-  max-width: 34vw;
+  max-width: 34%;
   text-align: left;
   font-size: 14px;
   color: #f7e1b6;
@@ -127,8 +131,8 @@ html, body {
 /* ===== 全屏主舞台 ===== */
 .stage {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #3d2a1b;
 }
@@ -576,7 +580,7 @@ html, body {
   z-index: 75;
   bottom: 50%;
   transform: translate(-50%, 50%);
-  width: min(760px, 90vw);
+  width: min(760px, 90%);
   min-height: 320px;
 }
 .diary-write-card {
@@ -669,7 +673,7 @@ html, body {
   left: 50%;
   transform: translateX(-50%);
   bottom: 18px;
-  width: min(1060px, 80vw);
+  width: min(1060px, 80%);
   z-index: 48;
 }
 
@@ -824,8 +828,8 @@ html, body {
 
 .herbal-book-wrap {
   position: relative;
-  width: min(1020px, 84vw);
-  height: min(560px, calc(100vh - 305px));
+  width: min(1020px, 84%);
+  height: min(560px, calc(100% - 210px));
   min-height: 340px;
 }
 
@@ -1132,7 +1136,7 @@ html, body {
 /* ===== 材料卡详情光面界面 ===== */
 .glossy-card-frame {
   position: relative;
-  width: min(460px, 88vw);
+  width: min(460px, 88%);
   padding: 34px 30px;
   border-radius: 24px;
   background: linear-gradient(145deg, #fffdf7 0%, #f7e6c4 52%, #e8cb96 100%);
@@ -1210,7 +1214,7 @@ html, body {
   left: 50%;
   transform: translateX(-50%);
   bottom: 10px;
-  width: min(880px, 74vw);
+  width: min(880px, 74%);
   height: 218px;
   z-index: 38;
   filter: drop-shadow(0 10px 26px rgba(18, 10, 4, 0.42));
@@ -1288,8 +1292,8 @@ html, body {
 }
 
 .panel-card {
-  width: min(980px, 92vw);
-  max-height: 88vh;
+  width: min(980px, 92%);
+  max-height: 88%;
   background: linear-gradient(180deg, #fcf6e8, #f2e4c7);
   border: 3px solid #7a5132;
   border-radius: 18px;
@@ -1481,9 +1485,9 @@ html, body {
 /* ===== 系统弹窗通用样式 ===== */
 .sys-modal { z-index: 92; }
 .sys-modal-top { z-index: 96; }
-.sys-card { width: min(860px, 92vw); max-height: 86vh; overflow-y: auto; }
-.account-card { width: min(900px, 94vw); }
-.confirm-card { width: min(460px, 90vw); text-align: center; }
+.sys-card { width: min(860px, 92%); max-height: 86%; overflow-y: auto; }
+.account-card { width: min(900px, 94%); }
+.confirm-card { width: min(460px, 90%); text-align: center; }
 .confirm-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .btn-danger { background: #b83a2d; color: #fff8eb; border: none; }
 .btn-danger:hover { background: #9c2e23; }
@@ -1597,7 +1601,7 @@ html, body {
   backdrop-filter: blur(6px); display: grid; place-items: center;
 }
 .title-card {
-  width: min(460px, 90vw); padding: 34px 30px; border-radius: 22px; text-align: center;
+  width: min(460px, 90%); padding: 34px 30px; border-radius: 22px; text-align: center;
   background: var(--paper); border: 3px solid #8a5b36; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
 }
 .title-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #f2dfb8; color: #7b4e29; font-size: 15px; margin-bottom: 8px; }
@@ -1605,9 +1609,7 @@ html, body {
 .title-sub { font-size: 15px; color: var(--ink-soft); margin-bottom: 22px; }
 .title-actions { display: flex; flex-direction: column; gap: 10px; }
 
-@media (max-width: 560px) {
-  .sys-body-grid, .uc-grid { grid-template-columns: 1fr; }
-}
+/* 逻辑舞台始终保持宽屏比例，无需窄屏折行 */
 
 /* ===== 对话框顶栏分组 ===== */
 .dlg-speaker-group, .dlg-right-group {
@@ -1627,7 +1629,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 10vw;
+  padding: 48px 10%;
   cursor: pointer;
   text-align: center;
   animation: blackoutFadeIn 0.35s ease;
@@ -1639,7 +1641,7 @@ html, body {
 .blackout-narration-text {
   max-width: 780px;
   color: #f8ecd4;
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: 28px;
   line-height: 2.35;
   letter-spacing: 2px;
   margin: 0;
@@ -1795,8 +1797,8 @@ ruby rt {
 }
 .letter-envelope-wrap {
   position: relative;
-  width: min(48vw, 560px);
-  max-width: 86vw;
+  width: min(48%, 560px);
+  max-width: 86%;
   cursor: pointer;
   filter: drop-shadow(0 20px 34px rgba(34, 18, 8, 0.42));
   transition: transform 0.28s ease;
@@ -1868,7 +1870,7 @@ ruby rt {
 .letter-paper {
   position: relative;
   z-index: 3;
-  width: min(760px, 90vw);
+  width: min(760px, 90%);
   background: linear-gradient(180deg, #fbf3df, #f2e2be);
   border: 3px solid #9d7144;
   border-radius: 18px;
@@ -1919,8 +1921,8 @@ ruby rt {
 .bus-cutscene-mover {
   position: absolute;
   bottom: 2.8%;
-  left: -60vw;
-  width: clamp(420px, 50vw, 760px);
+  left: -60%;
+  width: clamp(420px, 50%, 760px);
   z-index: 2;
   pointer-events: none;
   will-change: left;
@@ -1974,8 +1976,8 @@ ruby rt {
 .outdoor-bus-mover {
   position: absolute;
   bottom: 0.8%;
-  left: 120vw;
-  height: 48vh;
+  left: 120%;
+  height: 48%;
   width: auto;
   z-index: 8;
   pointer-events: none;
@@ -2018,7 +2020,7 @@ ruby rt {
 }
 .cutscene-center { text-align: center; }
 .cutscene-anim-stage {
-  width: min(520px, 88vw);
+  width: min(520px, 88%);
   height: 180px;
   margin: 0 auto 18px;
   position: relative;
@@ -2172,13 +2174,13 @@ ruby rt {
 }
 .outdoor-world {
   position: relative;
-  height: 100vh;
+  height: 100%;
   width: max-content;
   will-change: transform;
   transition: transform 2.4s ease-in-out;
 }
 .outdoor-bg-img {
-  height: 100vh;
+  height: 100%;
   width: auto;
   display: block;
   user-select: none;
@@ -2187,7 +2189,7 @@ ruby rt {
 .outdoor-char {
   position: absolute;
   bottom: 9%;
-  height: 33vh;
+  height: 33%;
   transform: translateX(-50%);
   pointer-events: none;
   transition: left 2.4s ease-in-out;
@@ -2238,7 +2240,7 @@ ruby rt {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 5.5vw 0 3vw;
+  padding: 0 5.5% 0 3%;
   background: #2b1d13;
   backdrop-filter: none;
 }
@@ -2271,7 +2273,7 @@ ruby rt {
 .title-card {
   position: relative;
   z-index: 2;
-  width: min(540px, 50vw);
+  width: min(540px, 50%);
   min-width: 340px;
   padding: 18px 12px;
   border-radius: 0;
@@ -2283,12 +2285,12 @@ ruby rt {
 .title-badge {
   background: rgba(242, 223, 184, 0.9);
   box-shadow: 0 3px 12px rgba(74, 42, 20, 0.16);
-  font-size: clamp(18px, 1.55vw, 22px);
+  font-size: 20px;
   padding: 7px 22px;
   margin-bottom: 14px;
 }
 .title-logo {
-  font-size: clamp(56px, 6.4vw, 86px);
+  font-size: 76px;
   line-height: 1.15;
   color: #462712;
   letter-spacing: 6px;
@@ -2297,7 +2299,7 @@ ruby rt {
   margin-bottom: 20px;
 }
 .title-sub {
-  font-size: clamp(17px, 1.45vw, 20px);
+  font-size: 19px;
   color: #5c3b20;
   text-shadow: 0 1px 8px rgba(255, 249, 236, 0.9);
   margin-bottom: 20px;
@@ -2315,7 +2317,7 @@ ruby rt {
 #title-screen .title-actions .btn-ghost,
 #title-screen .title-actions .btn-title-big {
   --btn-frame: var(--title-btn-frame);
-  width: clamp(300px, 28vw, 396px);
+  width: clamp(320px, 28%, 396px);
   max-width: 100%;
   height: auto;
   aspect-ratio: 900 / 246;
@@ -2326,7 +2328,7 @@ ruby rt {
   box-shadow: none;
   filter: drop-shadow(0 6px 12px rgba(48, 28, 12, 0.28));
   color: #3a200d;
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: 4px;
   text-shadow: 0 1px 0 rgba(255, 252, 242, 0.78);
@@ -2363,11 +2365,11 @@ ruby rt {
 #account-modal {
   align-items: end;
   justify-items: center;
-  padding: 16px 16px 3.5vh;
+  padding: 16px 16px 3.5%;
 }
 #account-modal .account-card {
-  width: min(560px, 92vw);
-  max-height: 78vh;
+  width: min(560px, 92%);
+  max-height: 82%;
   overflow-y: auto;
 }
 #account-modal .auth-mode-tabs {
@@ -2388,7 +2390,7 @@ ruby rt {
   cursor: pointer;
 }
 .system-reward-card {
-  width: min(560px, 92vw);
+  width: min(560px, 92%);
   background: linear-gradient(180deg, #fffaf0 0%, #f7e8ca 100%);
   border: 3px solid #9c6835;
   border-radius: 22px;
@@ -2473,7 +2475,7 @@ ruby rt {
   justify-content: center;
 }
 
-/* ===== 手机端 & 平板端横向展示全局适配 ===== */
+/* ===== 手机端 & 平板端虚拟舞台等比缩放 + 陀螺仪横屏全局适配 ===== */
 html, body {
   width: 100%;
   height: 100%;
@@ -2483,26 +2485,33 @@ html, body {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  background: #2b1d13;
+  background: #231912;
 }
 
-.game-root {
+#game-root {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--stage-w, 100%);
+  height: var(--stage-h, 100%);
+  transform: translate(-50%, -50%) rotate(var(--stage-rot, 0deg)) scale(var(--stage-scale, 1));
+  transform-origin: center center;
+  overflow: hidden;
+  will-change: transform;
+}
+
+#game-root .stage,
+#game-root .outdoor-stage,
+#game-root .title-screen,
+#game-root .letter-overlay,
+#game-root .bus-cutscene-overlay,
+#game-root .cutscene-overlay,
+#game-root .blackout-narration-overlay,
+#game-root .opening-video-overlay,
+#game-root .overlay-panel,
+#game-root .herbal-modal {
   width: 100%;
   height: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-.stage,
-.outdoor-stage,
-.title-screen,
-.letter-overlay,
-.bus-cutscene-overlay,
-.cutscene-overlay,
-.blackout-narration-overlay,
-.opening-video-overlay {
-  height: 100vh;
-  height: 100dvh;
 }
 
 .dialogue-inner,
@@ -2515,37 +2524,6 @@ html, body {
 .sys-card,
 .letter-paper {
   -webkit-overflow-scrolling: touch;
-}
-
-/* ===== 手机强制横屏旋转容器（支持陀螺仪自动正反向横屏） ===== */
-html.force-landscape #game-root {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: var(--land-w, 100dvh);
-  height: var(--land-h, 100vw);
-  transform: translate(-50%, -50%) rotate(90deg);
-  transform-origin: center center;
-  overflow: hidden;
-  transition: transform 0.25s ease;
-}
-
-html.force-landscape.force-landscape-ccw #game-root {
-  transform: translate(-50%, -50%) rotate(-90deg);
-}
-
-html.force-landscape #game-root .stage,
-html.force-landscape #game-root .outdoor-stage,
-html.force-landscape #game-root .title-screen,
-html.force-landscape #game-root .letter-overlay,
-html.force-landscape #game-root .bus-cutscene-overlay,
-html.force-landscape #game-root .cutscene-overlay,
-html.force-landscape #game-root .blackout-narration-overlay,
-html.force-landscape #game-root .opening-video-overlay,
-html.force-landscape #game-root .overlay-panel,
-html.force-landscape #game-root .herbal-modal {
-  width: 100%;
-  height: 100%;
 }
 
 html.force-landscape .landscape-rotate-overlay {
@@ -2645,375 +2623,6 @@ html.force-landscape .landscape-rotate-overlay {
     display: flex;
   }
 }
-
-/* ===== 平板端横屏适配（如 iPad 1024×768 / 1180×820 / 安卓平板 1280×800） ===== */
-@media (orientation: landscape) and (max-width: 1280px), (orientation: landscape) and (max-height: 860px) {
-  .hud {
-    top: max(6px, env(safe-area-inset-top));
-    left: max(12px, env(safe-area-inset-left));
-    max-width: calc(100vw - 170px - env(safe-area-inset-left) - env(safe-area-inset-right));
-  }
-  .top-right-bar {
-    top: max(6px, env(safe-area-inset-top));
-    right: max(12px, env(safe-area-inset-right));
-  }
-  .basket-hud {
-    top: max(46px, calc(env(safe-area-inset-top) + 40px));
-    left: max(12px, env(safe-area-inset-left));
-  }
-  .corner-herbal {
-    top: max(44px, calc(env(safe-area-inset-top) + 38px));
-    right: max(12px, env(safe-area-inset-right));
-    width: 88px;
-  }
-  .corner-herbal img { width: 80px; }
-  .corner-girl {
-    left: max(14px, env(safe-area-inset-left));
-    bottom: max(10px, env(safe-area-inset-bottom));
-    width: 108px;
-  }
-  .corner-girl img { width: 98px; }
-  .corner-ui-label { font-size: 14px; padding: 2px 9px; }
-
-  .title-screen {
-    padding: 0 max(4vw, env(safe-area-inset-right)) 0 max(3vw, env(safe-area-inset-left));
-  }
-  .title-card {
-    width: min(460px, 46vw);
-    min-width: 280px;
-  }
-  .title-logo {
-    font-size: clamp(44px, 5.2vw, 66px);
-  }
-  #title-screen .title-actions .btn,
-  #title-screen .title-actions .btn-primary,
-  #title-screen .title-actions .btn-soft,
-  #title-screen .title-actions .btn-ghost,
-  #title-screen .title-actions .btn-title-big {
-    width: clamp(250px, 30vw, 336px);
-    max-width: 92%;
-    height: auto;
-    aspect-ratio: 900 / 246;
-    padding: 0 28px;
-    font-size: clamp(20px, 2.1vw, 26px);
-  }
-
-  .dialogue-wrap {
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: min(920px, calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  }
-  .dialogue-box {
-    min-height: 185px;
-    max-height: 245px;
-  }
-  .dialogue-inner {
-    padding: 24px 42px 22px;
-    gap: 10px;
-  }
-  .speaker-name { font-size: 21px; padding: 4px 16px; }
-  .dialogue-hint { font-size: 17px; }
-  .dialogue-text { font-size: 23px; line-height: 1.5; }
-  .dlg-portrait {
-    height: calc(210px * var(--portrait-scale, 1));
-    bottom: calc(100% - 66px);
-  }
-
-  .herbal-modal {
-    padding-top: max(62px, calc(env(safe-area-inset-top) + 52px));
-  }
-  .herbal-book-wrap {
-    width: min(920px, calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-    height: min(500px, calc(100dvh - 130px));
-    min-height: 260px;
-  }
-
-  .girl-notebook {
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: min(780px, 80vw);
-    height: 192px;
-  }
-  .girl-notebook-inner { padding: 14px 30px 16px 74px; }
-  .girl-book-body { font-size: 20px; }
-
-  .panel-card,
-  .sys-card,
-  .account-card {
-    max-height: 88dvh;
-  }
-
-  .letter-envelope-wrap { width: min(46vw, 460px); }
-  .letter-paper {
-    max-height: 86dvh;
-    overflow-y: auto;
-    padding: 26px 32px 22px;
-  }
-  .bus-cutscene-mover { width: clamp(340px, 48vw, 640px); }
-}
-
-/* ===== 手机端横屏适配（原生横屏） ===== */
-@media (orientation: landscape) and (max-height: 540px) {
-  .hud {
-    top: max(4px, env(safe-area-inset-top));
-    left: max(8px, env(safe-area-inset-left));
-    padding: 3px 8px;
-    gap: 6px;
-    font-size: 12px;
-    max-width: calc(100vw - 175px - env(safe-area-inset-left) - env(safe-area-inset-right));
-  }
-  .hud-center { font-size: 12px; max-width: 30vw; }
-  .hud-btn { padding: 2px 8px; font-size: 11px; }
-  .top-right-bar {
-    top: max(4px, env(safe-area-inset-top));
-    right: max(8px, env(safe-area-inset-right));
-    gap: 4px;
-  }
-  .sys-top-btn { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
-  .top-av-mini { width: 16px; height: 16px; }
-  .basket-hud {
-    top: max(34px, calc(env(safe-area-inset-top) + 30px));
-    left: max(8px, env(safe-area-inset-left));
-    padding: 3px 10px;
-    gap: 6px;
-  }
-  .basket-title { font-size: 13px; }
-  .corner-herbal {
-    top: max(34px, calc(env(safe-area-inset-top) + 30px));
-    right: max(8px, env(safe-area-inset-right));
-    width: 64px;
-  }
-  .corner-herbal img { width: 58px; }
-  .corner-girl {
-    left: max(8px, env(safe-area-inset-left));
-    bottom: max(6px, env(safe-area-inset-bottom));
-    width: 76px;
-  }
-  .corner-girl img { width: 68px; }
-  .corner-ui-label { font-size: 12px; padding: 1px 7px; }
-  .red-dot { width: 12px; height: 12px; top: 2px; right: 4px; }
-
-  .title-screen {
-    padding: 0 max(3.5vw, env(safe-area-inset-right)) 0 max(2.5vw, env(safe-area-inset-left));
-  }
-  .title-card {
-    width: min(330px, 46vw);
-    min-width: 220px;
-    padding: 4px 6px;
-  }
-  .title-badge { font-size: 13px; padding: 3px 12px; margin-bottom: 5px; }
-  .title-logo { font-size: clamp(30px, 4.8vw, 44px); margin-bottom: 8px; letter-spacing: 4px; }
-  .title-actions { gap: 6px; margin-top: 4px; }
-  #title-screen .title-actions .btn,
-  #title-screen .title-actions .btn-primary,
-  #title-screen .title-actions .btn-soft,
-  #title-screen .title-actions .btn-ghost,
-  #title-screen .title-actions .btn-title-big {
-    width: clamp(185px, 28vw, 232px);
-    max-width: 90%;
-    height: auto;
-    aspect-ratio: 900 / 246;
-    padding: 0 22px;
-    font-size: clamp(15px, 2.2vw, 19px);
-    letter-spacing: 3px;
-  }
-
-  .dialogue-wrap {
-    bottom: max(6px, env(safe-area-inset-bottom));
-    width: min(740px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  }
-  .dialogue-box { min-height: 108px; max-height: 146px; }
-  .dialogue-inner { padding: 14px 24px 12px; gap: 5px; }
-  .speaker-name { font-size: 15px; padding: 2px 12px; }
-  .dialogue-hint { font-size: 13px; }
-  .dialogue-text { font-size: 16px; line-height: 1.46; }
-  .dlg-portrait {
-    height: calc(clamp(108px, 38dvh, 162px) * var(--portrait-scale, 1));
-    bottom: calc(100% - 38px);
-  }
-  .dlg-portrait-left { left: 14px; }
-  .dlg-portrait-right { right: 14px; }
-
-  .herbal-modal { padding-top: max(38px, calc(env(safe-area-inset-top) + 34px)); padding-bottom: 6px; }
-  .herbal-book-wrap {
-    width: min(780px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-    height: calc(100dvh - 48px);
-    min-height: 0;
-  }
-  .book-top-bar { top: -30px; left: 24px; right: 24px; }
-  .book-tab { padding: 4px 14px; font-size: 14px; border-radius: 10px 10px 0 0; }
-  .btn-close-book { padding: 3px 12px; font-size: 13px; }
-  .herbal-materials-view { inset: 7% 6% 8% 6%; gap: 6px; }
-  .attr-filter-bar { gap: 6px; }
-  .attr-btn { padding: 3px 10px; font-size: 13px; }
-  .herbal-materials-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-  .mat-card-btn { padding: 7px 9px; gap: 8px; border-radius: 10px; }
-  .mat-card-name { font-size: 16px; }
-  .mat-card-attr { font-size: 12px; }
-  .herbal-recipes-view { inset: 7.5% 6.5% 8% 6.5%; }
-  .recipe-list-left { gap: 6px; padding: 2px 6px 2px 2px; }
-  .recipe-pill-btn { padding: 6px 10px; gap: 8px; font-size: 15px; }
-  .recipe-detail-right { overflow-y: auto; font-size: 14px; }
-
-  .girl-notebook {
-    bottom: max(6px, env(safe-area-inset-bottom));
-    width: min(640px, 82vw);
-    height: clamp(118px, 36dvh, 150px);
-  }
-  .girl-notebook-inner { padding: 10px 22px 10px 54px; gap: 4px; }
-  .girl-book-header { padding-bottom: 4px; }
-  .girl-book-title { font-size: 15px; gap: 6px; }
-  .girl-book-sub { font-size: 12px; }
-  .tab-btn { padding: 2px 9px; font-size: 13px; }
-  .girl-book-body { font-size: 15px; line-height: 1.42; }
-  .girl-notebook.diary-write-mode { width: min(620px, 88vw); min-height: 0; height: auto; max-height: 82dvh; overflow-y: auto; }
-
-  .guide-bubble { max-width: 300px; min-width: 180px; padding: 10px 14px; font-size: 14px; }
-  .pot-ready-bubble { top: -64px; padding: 5px 10px; font-size: 13px; }
-  .pot-ready-icon { width: 30px; height: 30px; }
-  .prop-label { font-size: 13px; padding: 2px 10px; }
-
-  .overlay-panel {
-    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  }
-  .panel-card { max-height: 92dvh; padding: 12px 16px; gap: 8px; border-radius: 14px; }
-  .panel-header h2 { font-size: 20px; }
-  .panel-sub { font-size: 14px; }
-  .shelf-grid, .shop-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
-  .shelf-item, .shop-item { padding: 8px 10px; gap: 4px; border-radius: 10px; }
-  .item-icon { width: 34px; height: 34px; font-size: 20px; }
-  .shelf-item-name, .shop-item h4 { font-size: 16px; }
-  .shelf-item-meta, .shop-item p { font-size: 13px; }
-  .tray-bar { padding: 7px 10px; gap: 8px; }
-  .tray-label, .tray-chip { font-size: 14px; }
-  .shop-balance, .price-tag, .shop-feedback { font-size: 15px; }
-
-  .sys-card, .account-card { max-height: 92dvh; padding: 12px 16px; }
-  .sys-body-grid { grid-template-columns: 126px 1fr; gap: 12px; margin-top: 8px; }
-  .sys-nav-btn { padding: 7px 10px; font-size: 14px; }
-  .sys-content { min-height: 0; }
-  .stab-panel h3 { font-size: 16px; margin-bottom: 8px; }
-  .save-slot { padding: 8px 10px; }
-  .save-slot-title { font-size: 15px; }
-
-  .evening-card { padding: 16px 20px; }
-  .evening-tag { font-size: 15px; padding: 3px 12px; }
-  .evening-quote { font-size: 16px; padding: 10px 14px; }
-  .evening-rewards { font-size: 15px; }
-  .system-reward-card { max-height: 90dvh; overflow-y: auto; padding: 16px 20px; }
-
-  .letter-envelope-wrap { width: min(44vw, 310px); }
-  .letter-seal-hint { font-size: 13px; padding: 4px 12px; }
-  .letter-paper { max-height: 88dvh; overflow-y: auto; padding: 16px 22px 14px; width: min(680px, 90vw); }
-  .letter-body { font-size: 16px; line-height: 1.65; min-height: 0; }
-  .bus-cutscene-mover { width: clamp(250px, 46vw, 440px); }
-  .outdoor-bus-mover { height: 52dvh; }
-  .blackout-narration-overlay { padding: 18px 8vw; }
-  .blackout-narration-text { font-size: clamp(16px, 2.4vw, 22px); line-height: 1.85; }
-  .blackout-narration-hint { right: 18px; bottom: 12px; font-size: 14px; }
-  .toast { font-size: 14px; padding: 7px 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
-}
-
-/* ===== 强制横屏模式（系统锁定竖屏或 iOS/微信点击一键横屏时）的紧凑布局 ===== */
-html.force-landscape .hud {
-  top: 6px;
-  left: 10px;
-  padding: 3px 8px;
-  gap: 6px;
-  font-size: 12px;
-  max-width: calc(100% - 175px);
-}
-html.force-landscape .hud-center { font-size: 12px; max-width: 30%; }
-html.force-landscape .hud-btn { padding: 2px 8px; font-size: 11px; }
-html.force-landscape .top-right-bar { top: 6px; right: 10px; gap: 4px; }
-html.force-landscape .sys-top-btn { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
-html.force-landscape .top-av-mini { width: 16px; height: 16px; }
-html.force-landscape .basket-hud { top: 36px; left: 10px; padding: 3px 10px; gap: 6px; }
-html.force-landscape .basket-title { font-size: 13px; }
-html.force-landscape .corner-herbal { top: 36px; right: 10px; width: 64px; }
-html.force-landscape .corner-herbal img { width: 58px; }
-html.force-landscape .corner-girl { left: 10px; bottom: 8px; width: 76px; }
-html.force-landscape .corner-girl img { width: 68px; }
-html.force-landscape .corner-ui-label { font-size: 12px; padding: 1px 7px; }
-html.force-landscape .red-dot { width: 12px; height: 12px; top: 2px; right: 4px; }
-
-html.force-landscape .title-screen { padding: 0 3.5% 0 2.5%; }
-html.force-landscape .title-card { width: min(330px, 46%); min-width: 220px; padding: 4px 6px; }
-html.force-landscape .title-badge { font-size: 13px; padding: 3px 12px; margin-bottom: 5px; }
-html.force-landscape .title-logo { font-size: clamp(30px, 4.8vh, 44px); margin-bottom: 8px; letter-spacing: 4px; }
-html.force-landscape .title-actions { gap: 6px; margin-top: 4px; }
-html.force-landscape #title-screen .title-actions .btn,
-html.force-landscape #title-screen .title-actions .btn-primary,
-html.force-landscape #title-screen .title-actions .btn-soft,
-html.force-landscape #title-screen .title-actions .btn-ghost,
-html.force-landscape #title-screen .title-actions .btn-title-big {
-  width: min(226px, 88%);
-  height: auto;
-  aspect-ratio: 900 / 246;
-  padding: 0 20px;
-  font-size: 17px;
-  letter-spacing: 3px;
-}
-
-html.force-landscape .dialogue-wrap { bottom: 6px; width: min(740px, 92%); }
-html.force-landscape .dialogue-box { min-height: 108px; max-height: 146px; }
-html.force-landscape .dialogue-inner { padding: 14px 24px 12px; gap: 5px; }
-html.force-landscape .speaker-name { font-size: 15px; padding: 2px 12px; }
-html.force-landscape .dialogue-hint { font-size: 13px; }
-html.force-landscape .dialogue-text { font-size: 16px; line-height: 1.46; }
-html.force-landscape .dlg-portrait { height: calc(138px * var(--portrait-scale, 1)); bottom: calc(100% - 38px); }
-html.force-landscape .dlg-portrait-left { left: 14px; }
-html.force-landscape .dlg-portrait-right { right: 14px; }
-
-html.force-landscape .herbal-modal { padding-top: 38px; padding-bottom: 6px; }
-html.force-landscape .herbal-book-wrap { width: min(780px, 94%); height: calc(100% - 44px); min-height: 0; }
-html.force-landscape .book-top-bar { top: -30px; left: 24px; right: 24px; }
-html.force-landscape .book-tab { padding: 4px 14px; font-size: 14px; border-radius: 10px 10px 0 0; }
-html.force-landscape .btn-close-book { padding: 3px 12px; font-size: 13px; }
-html.force-landscape .herbal-materials-view { inset: 7% 6% 8% 6%; gap: 6px; }
-html.force-landscape .attr-btn { padding: 3px 10px; font-size: 13px; }
-html.force-landscape .herbal-materials-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-html.force-landscape .mat-card-btn { padding: 7px 9px; gap: 8px; border-radius: 10px; }
-html.force-landscape .mat-card-name { font-size: 16px; }
-html.force-landscape .mat-card-attr { font-size: 12px; }
-html.force-landscape .herbal-recipes-view { inset: 7.5% 6.5% 8% 6.5%; }
-html.force-landscape .recipe-pill-btn { padding: 6px 10px; gap: 8px; font-size: 15px; }
-html.force-landscape .recipe-detail-right { overflow-y: auto; font-size: 14px; }
-
-html.force-landscape .girl-notebook { bottom: 6px; width: min(640px, 82%); height: 136px; }
-html.force-landscape .girl-notebook-inner { padding: 10px 22px 10px 54px; gap: 4px; }
-html.force-landscape .girl-book-title { font-size: 15px; }
-html.force-landscape .girl-book-sub { font-size: 12px; }
-html.force-landscape .tab-btn { padding: 2px 9px; font-size: 13px; }
-html.force-landscape .girl-book-body { font-size: 15px; line-height: 1.42; }
-html.force-landscape .girl-notebook.diary-write-mode { width: min(620px, 88%); min-height: 0; height: auto; max-height: 82%; overflow-y: auto; }
-
-html.force-landscape .guide-bubble { max-width: 300px; min-width: 180px; padding: 10px 14px; font-size: 14px; }
-html.force-landscape .pot-ready-bubble { top: -64px; padding: 5px 10px; font-size: 13px; }
-html.force-landscape .pot-ready-icon { width: 30px; height: 30px; }
-html.force-landscape .overlay-panel { padding: 8px 12px; }
-html.force-landscape .panel-card,
-html.force-landscape .sys-card,
-html.force-landscape .account-card { width: min(760px, 92%); max-height: 92%; padding: 12px 16px; gap: 8px; }
-html.force-landscape .panel-header h2 { font-size: 20px; }
-html.force-landscape .panel-sub { font-size: 14px; }
-html.force-landscape .shelf-grid,
-html.force-landscape .shop-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-html.force-landscape .shelf-item,
-html.force-landscape .shop-item { padding: 8px 10px; gap: 4px; }
-html.force-landscape .item-icon { width: 34px; height: 34px; font-size: 20px; }
-html.force-landscape .shelf-item-name,
-html.force-landscape .shop-item h4 { font-size: 16px; }
-html.force-landscape .shelf-item-meta,
-html.force-landscape .shop-item p { font-size: 13px; }
-html.force-landscape .sys-body-grid { grid-template-columns: 126px 1fr; gap: 12px; margin-top: 8px; }
-html.force-landscape .sys-nav-btn { padding: 7px 10px; font-size: 14px; }
-html.force-landscape .sys-content { min-height: 0; }
-html.force-landscape .letter-envelope-wrap { width: min(44%, 310px); }
-html.force-landscape .letter-paper { max-height: 88%; overflow-y: auto; padding: 16px 22px 14px; width: min(680px, 90%); }
-html.force-landscape .letter-body { font-size: 16px; line-height: 1.65; min-height: 0; }
-html.force-landscape .bus-cutscene-mover { width: clamp(250px, 46%, 440px); }
-html.force-landscape .outdoor-bus-mover { height: 52%; }
-html.force-landscape .toast { font-size: 14px; padding: 7px 14px; bottom: 12px; }
-
 </style>
 </head>
 <body>
@@ -4782,17 +4391,19 @@ function showSpotlightOn(targetEl, tipText, clickable = false) {
     hideSpotlightAndGuide();
     return;
   }
-  const rect = targetEl.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) {
+  const rawRect = targetEl.getBoundingClientRect();
+  if (rawRect.width === 0 || rawRect.height === 0) {
     hideSpotlightAndGuide();
     return;
   }
+  const vp = window.GameViewport || { w: window.innerWidth, h: window.innerHeight, toStageRect: (r) => r };
+  const rect = vp.toStageRect(rawRect);
 
   const pad = 10;
   const rx = Math.max(4, rect.left - pad);
   const ry = Math.max(4, rect.top - pad);
-  const rw = Math.min(window.innerWidth - rx - 4, rect.width + pad * 2);
-  const rh = Math.min(window.innerHeight - ry - 4, rect.height + pad * 2);
+  const rw = Math.min(vp.w - rx - 4, rect.width + pad * 2);
+  const rh = Math.min(vp.h - ry - 4, rect.height + pad * 2);
 
   ring.style.left = `${rx}px`;
   ring.style.top = `${ry}px`;
@@ -4815,21 +4426,21 @@ function showSpotlightOn(targetEl, tipText, clickable = false) {
   const centerX = rx + rw / 2;
   let bx, by;
 
-  if (centerX > window.innerWidth * 0.52) {
+  if (centerX > vp.w * 0.52) {
     // 目标偏右 → 提示框放在目标左侧，外婆小头像在右上角（面向目标）
     bx = Math.max(20, rx - bw - 22);
     bubble.classList.remove('avatar-left');
     bubble.classList.add('avatar-right');
   } else {
     // 目标偏左 → 提示框放在目标右侧，外婆小头像在左上角（面向目标）
-    bx = Math.min(window.innerWidth - bw - 20, rx + rw + 22);
+    bx = Math.min(vp.w - bw - 20, rx + rw + 22);
     bubble.classList.remove('avatar-right');
     bubble.classList.add('avatar-left');
   }
 
-  by = Math.max(76, Math.min(window.innerHeight - bh - 24, ry + rh / 2 - bh / 2));
+  by = Math.max(76, Math.min(vp.h - bh - 24, ry + rh / 2 - bh / 2));
   // 如果目标接近底部，把提示框抬高到目标上方
-  if (ry > window.innerHeight - 160) {
+  if (ry > vp.h - 160) {
     by = Math.max(76, ry - bh - 26);
   }
   bubble.style.left = `${bx}px`;
@@ -4846,7 +4457,8 @@ function showFloatingGrandmaHint(tipText) {
   $('guide-text').innerHTML = toRubyHtml(tipText);
   bubble.classList.remove('hidden', 'avatar-left');
   bubble.classList.add('avatar-right');
-  bubble.style.left = `${Math.max(20, window.innerWidth - 460)}px`;
+  const vp = window.GameViewport || { w: window.innerWidth };
+  bubble.style.left = `${Math.max(20, vp.w - 460)}px`;
   bubble.style.top = '126px';
 }
 
@@ -5551,7 +5163,8 @@ function startOutdoorStep(step) {
   // 公交车从右侧画面外驶入（面向左）
   busMover.classList.remove('hidden');
   busMover.style.transition = 'none';
-  const startRightPx = Math.max(window.innerWidth + 140, Math.round(world.offsetWidth * 0.54));
+  const vpW = (window.GameViewport && window.GameViewport.w) || window.innerWidth;
+  const startRightPx = Math.max(vpW + 140, Math.round(world.offsetWidth * 0.54));
   busMover.style.left = `${startRightPx}px`;
   busBob.classList.remove('is-idling');
   busBob.classList.add('is-bouncing');
@@ -5625,7 +5238,8 @@ function startOutdoorWalkToShop() {
   world.style.transition = 'transform 5s ease-in-out';
 
   // 计算长图向右平移最大距离（展示右侧果子菜米铺）
-  const maxPan = Math.max(0, world.scrollWidth - window.innerWidth);
+  const vpW = (window.GameViewport && window.GameViewport.w) || window.innerWidth;
+  const maxPan = Math.max(0, world.scrollWidth - vpW);
   world.style.transform = `translateX(-${maxPan}px)`;
   girl.style.left = '70.5%';
   wangshen.style.left = '76.5%';
@@ -6663,13 +6277,15 @@ function bindTooltip() {
   });
   function positionTip(e) {
     const pad = 14;
-    let x = e.clientX + pad;
-    let y = e.clientY + pad;
-    const rect = tip.getBoundingClientRect();
-    if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
-    if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
-    tip.style.left = `${x}px`;
-    tip.style.top = `${y}px`;
+    const vp = window.GameViewport || { w: window.innerWidth, h: window.innerHeight, toStagePoint: (cx, cy) => ({ x: cx, y: cy }), toStageRect: (r) => r };
+    const pt = vp.toStagePoint(e.clientX, e.clientY);
+    let x = pt.x + pad;
+    let y = pt.y + pad;
+    const rect = vp.toStageRect(tip.getBoundingClientRect());
+    if (x + rect.width > vp.w - 10) x = pt.x - rect.width - pad;
+    if (y + rect.height > vp.h - 10) y = pt.y - rect.height - pad;
+    tip.style.left = `${Math.max(8, x)}px`;
+    tip.style.top = `${Math.max(8, y)}px`;
   }
 }
 
@@ -7538,16 +7154,21 @@ window.addEventListener('DOMContentLoaded', startApp);
 
     function getMax() { return Math.max(1, track.clientWidth - thumb.clientWidth); }
 
-    function onDown(clientX) {
-      if (sys.captcha.verified) return;
-      dragging = true;
-      startX = clientX - (parseFloat(thumb.style.left) || 0);
+    function getStageX(clientX, clientY) {
+      const vp = window.GameViewport;
+      return vp ? vp.toStagePoint(clientX, clientY).x : clientX;
     }
 
-    function onMove(clientX) {
+    function onDown(clientX, clientY) {
+      if (sys.captcha.verified) return;
+      dragging = true;
+      startX = getStageX(clientX, clientY) - (parseFloat(thumb.style.left) || 0);
+    }
+
+    function onMove(clientX, clientY) {
       if (!dragging) return;
       const max = getMax();
-      const x = Math.max(0, Math.min(max, clientX - startX));
+      const x = Math.max(0, Math.min(max, getStageX(clientX, clientY) - startX));
       thumb.style.left = `${x}px`;
       fill.style.width = `${x + thumb.clientWidth / 2}px`;
     }
@@ -7572,11 +7193,11 @@ window.addEventListener('DOMContentLoaded', startApp);
       }
     }
 
-    thumb.addEventListener('mousedown', (e) => { e.preventDefault(); onDown(e.clientX); });
-    window.addEventListener('mousemove', (e) => onMove(e.clientX));
+    thumb.addEventListener('mousedown', (e) => { e.preventDefault(); onDown(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
     window.addEventListener('mouseup', onUp);
-    thumb.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX), { passive: true });
-    window.addEventListener('touchmove', (e) => { if (dragging) onMove(e.touches[0].clientX); }, { passive: true });
+    thumb.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    window.addEventListener('touchmove', (e) => { if (dragging) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     window.addEventListener('touchend', onUp);
     $('btn-captcha-refresh')?.addEventListener('click', initSliderCaptcha);
   }
@@ -8251,7 +7872,10 @@ window.addEventListener('DOMContentLoaded', startApp);
     const overlay = document.getElementById('landscape-rotate-overlay');
     const btnEnter = document.getElementById('btn-enter-landscape');
     const btnDismiss = document.getElementById('btn-dismiss-landscape');
-    if (!overlay) return;
+
+    const DESIGN_W = 1280;
+    const DESIGN_H = 720;
+    const PORTRAIT_DESIGN_W = 1080;
 
     let userForcedLandscape = false;
     let gyroBound = false;
@@ -8259,27 +7883,86 @@ window.addEventListener('DOMContentLoaded', startApp);
     let gyroStableFrames = 0;
     let lastGyroDir = 0;
 
-    function updateLandscapeMetrics() {
+    const vpState = {
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      w: window.innerWidth,
+      h: window.innerHeight,
+      scale: 1,
+      rot: 0,
+      toStagePoint(clientX, clientY) {
+        const cx = this.vw / 2;
+        const cy = this.vh / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        if (this.rot === 90) {
+          return { x: dy / this.scale + this.w / 2, y: -dx / this.scale + this.h / 2 };
+        }
+        if (this.rot === -90) {
+          return { x: -dy / this.scale + this.w / 2, y: dx / this.scale + this.h / 2 };
+        }
+        return { x: dx / this.scale + this.w / 2, y: dy / this.scale + this.h / 2 };
+      },
+      toStageRect(rect) {
+        const pts = [
+          this.toStagePoint(rect.left, rect.top),
+          this.toStagePoint(rect.right, rect.top),
+          this.toStagePoint(rect.left, rect.bottom),
+          this.toStagePoint(rect.right, rect.bottom)
+        ];
+        const xs = pts.map((p) => p.x);
+        const ys = pts.map((p) => p.y);
+        const left = Math.min(...xs);
+        const right = Math.max(...xs);
+        const top = Math.min(...ys);
+        const bottom = Math.max(...ys);
+        return { left, top, right, bottom, width: right - left, height: bottom - top };
+      }
+    };
+    window.GameViewport = vpState;
+
+    function updateStageViewport() {
       const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
       const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-      rootEl.style.setProperty('--land-w', Math.max(vw, vh) + 'px');
-      rootEl.style.setProperty('--land-h', Math.min(vw, vh) + 'px');
+      const isForced = rootEl.classList.contains('force-landscape') && vw < vh;
+      const rot = isForced ? (rootEl.classList.contains('force-landscape-ccw') ? -90 : 90) : 0;
+
+      const effW = isForced ? Math.max(vw, vh) : vw;
+      const effH = isForced ? Math.min(vw, vh) : vh;
+      const targetW = effW >= effH ? DESIGN_W : PORTRAIT_DESIGN_W;
+      const scale = Math.min(1, effW / targetW, effH / DESIGN_H);
+      const logicalW = Math.round(effW / scale);
+      const logicalH = Math.round(effH / scale);
+
+      vpState.vw = vw;
+      vpState.vh = vh;
+      vpState.w = logicalW;
+      vpState.h = logicalH;
+      vpState.scale = scale;
+      vpState.rot = rot;
+
+      rootEl.style.setProperty('--stage-w', logicalW + 'px');
+      rootEl.style.setProperty('--stage-h', logicalH + 'px');
+      rootEl.style.setProperty('--stage-scale', scale.toFixed(5));
+      rootEl.style.setProperty('--stage-rot', rot + 'deg');
     }
 
     function applyForceLandscape(enable, ccw) {
-      updateLandscapeMetrics();
-      const isNativeLandscape = window.innerWidth >= window.innerHeight;
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      const isNativeLandscape = vw >= vh;
       if (isNativeLandscape || !enable) {
         rootEl.classList.remove('force-landscape', 'force-landscape-ccw');
-        if (isNativeLandscape) {
+        if (isNativeLandscape && overlay) {
           overlay.classList.remove('is-dismissed');
         }
-        return;
+      } else {
+        rootEl.classList.add('force-landscape');
+        if (typeof ccw === 'boolean') currentCcw = ccw;
+        rootEl.classList.toggle('force-landscape-ccw', currentCcw);
+        if (overlay) overlay.classList.add('is-dismissed');
       }
-      rootEl.classList.add('force-landscape');
-      if (typeof ccw === 'boolean') currentCcw = ccw;
-      rootEl.classList.toggle('force-landscape-ccw', currentCcw);
-      overlay.classList.add('is-dismissed');
+      updateStageViewport();
     }
 
     function handleTiltDirection(dir) {
@@ -8362,11 +8045,14 @@ window.addEventListener('DOMContentLoaded', startApp);
     }
 
     function syncOrientationState() {
-      updateLandscapeMetrics();
-      if (window.innerWidth >= window.innerHeight) {
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      if (vw >= vh) {
         applyForceLandscape(false);
       } else if (userForcedLandscape) {
         applyForceLandscape(true, currentCcw);
+      } else {
+        updateStageViewport();
       }
     }
 
@@ -8398,12 +8084,13 @@ window.addEventListener('DOMContentLoaded', startApp);
 
         await gyroPromise;
 
-        updateLandscapeMetrics();
-        if (window.innerWidth < window.innerHeight) {
+        const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+        const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+        if (vw < vh) {
           applyForceLandscape(true, currentCcw);
         } else {
           applyForceLandscape(false);
-          overlay.classList.add('is-dismissed');
+          if (overlay) overlay.classList.add('is-dismissed');
         }
       });
     }
@@ -8412,11 +8099,11 @@ window.addEventListener('DOMContentLoaded', startApp);
       btnDismiss.addEventListener('click', () => {
         userForcedLandscape = false;
         applyForceLandscape(false);
-        overlay.classList.add('is-dismissed');
+        if (overlay) overlay.classList.add('is-dismissed');
       });
     }
 
-    updateLandscapeMetrics();
+    updateStageViewport();
     window.addEventListener('orientationchange', syncOrientationState);
     window.addEventListener('resize', syncOrientationState);
     if (window.visualViewport) {
